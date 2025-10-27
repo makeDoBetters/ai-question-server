@@ -17,4 +17,10 @@ public class QuestionController {
     public Map<String, Object> getQuestions(@PathVariable int page) {
         return questionService.getQuestions(page);
     }
+
+    // 新增：随机获取70道题接口
+    @GetMapping("/questions/random")
+    public Map<String, Object> getRandomQuestions() {
+        return questionService.getRandomQuestions();
+    }
 }

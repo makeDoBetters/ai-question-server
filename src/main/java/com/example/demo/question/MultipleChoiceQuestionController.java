@@ -16,4 +16,10 @@ public class MultipleChoiceQuestionController {
     public PageResponse getQuestionsByPage(@PathVariable int page) {
         return questionService.getQuestionsByPage(page);
     }
+
+    // 新增：随机获取50道多选题接口
+    @GetMapping("/multiple-choice/questions/random")
+    public PageResponse getRandomQuestions() {
+        return questionService.getRandomQuestions();
+    }
 }

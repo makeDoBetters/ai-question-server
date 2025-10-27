@@ -11,6 +11,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -28,6 +29,17 @@ public class MultipleChoiceQuestionService {
         int totalPages = (int) Math.ceil((double) allQuestions.size() / PAGE_SIZE);
 
         return new PageResponse(pageQuestions, totalPages, page);
+    }
+
+    // 新增：随机获取50道多选题
+    public PageResponse getRandomQuestions() {
+        List<MultipleChoiceQuestion> allQuestions = readQuestionsFromExcel();
+        List<MultipleChoiceQuestion> randomPool = new ArrayList<>(allQuestions);
+        Collections.shuffle(randomPool); // 随机打乱顺序
+        int limit = Math.min(50, randomPool.size()); // 最多返回50道
+        List<MultipleChoiceQuestion> randomQuestions = randomPool.subList(0, limit);
+        // 随机出题不分页，totalPages和currentPage均设为1
+        return new PageResponse(randomQuestions, 1, 1);
     }
 
     private List<MultipleChoiceQuestion> readQuestionsFromExcel() {

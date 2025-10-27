@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +71,25 @@ public class QuestionService {
         result.put("questions", questions.subList(startIndex, endIndex));
         result.put("pageSize", pageSize);
         result.put("page", page);
+        return result;
+    }
+
+    // 新增：随机获取70道题
+    public Map<String, Object> getRandomQuestions() {
+        // 1. 创建原始题库的副本（避免打乱原列表顺序）
+        List<Question> randomPool = new ArrayList<>(questions);
+
+        // 2. 打乱顺序（随机化）
+        Collections.shuffle(randomPool);
+
+        // 3. 确定返回数量：最多70道，若总题数不足则返回全部
+        int limit = Math.min(70, randomPool.size());
+        List<Question> randomQuestions = randomPool.subList(0, limit);
+
+        // 4. 封装结果（保持与分页接口类似的格式）
+        Map<String, Object> result = new HashMap<>();
+        result.put("questions", randomQuestions);
+        result.put("total", randomQuestions.size()); // 实际返回的题数
         return result;
     }
 }
